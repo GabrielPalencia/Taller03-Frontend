@@ -3,57 +3,49 @@ import { useState } from 'react';
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [enviando, setEnviando] = useState(false);
 
-  // La lógica para deshabilitar el botón si los campos están vacíos
-  const isButtonDisabled = email.trim() === '' || password.trim() === '' || isSubmitting;
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    // Como no hay backend, solo simulamos el envío dejando los campos bloqueados.
-  };
+  const botonBloqueado = !email || !password || enviando;
 
   return (
-    <div className="flex flex-col bg-[linear-gradient(135deg,#0f101d_0%,#102d53_100%)] items-center justify-center py-20">
-      <div className="bg-white  text-gray-800 p-8 rounded-lg shadow-lg w-full max-w-md">
-        <h1 className="text-2xl font-bold text-center mb-2">Ingresar a ReactAcademy</h1>
+    <div className="min-h-[80vh] bg-[linear-gradient(135deg,#0f101d_0%,#102d53_100%)] flex items-center justify-center px-4">
+      <div className="bg-white p-8 rounded-xl shadow-2xl w-full max-w-md text-gray-800">
+        
+        <h1 className="text-3xl font-bold text-center mb-1">Iniciar Sesión</h1>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <div className="flex flex-col">
-            <label className="text-sm font-semibold mb-1" htmlFor="email">Email</label>
-            <input 
-              type="email" 
-              id="email"
+        <form onSubmit={(e) => { e.preventDefault(); setEnviando(true); }} className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium mb-1">Email</label>
+            <input
+              type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              disabled={isSubmitting}
-              className="border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-rose-500 disabled:bg-gray-200"
-              placeholder="correo@ejemplo.com"
+              disabled={enviando}
+              className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-[#E94560] outline-none disabled:bg-gray-100"
+              placeholder="tu@correo.com"
             />
           </div>
 
-          <div className="flex flex-col">
-            <label className="text-sm font-semibold mb-1" htmlFor="password">Contraseña</label>
-            <input 
-              type="password" 
-              id="password"
+          <div>
+            <label className="block text-sm font-medium mb-1">Contraseña</label>
+            <input
+              type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              disabled={isSubmitting}
-              className="border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-rose-500 disabled:bg-gray-200"
+              disabled={enviando}
+              className="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-[#E94560] outline-none disabled:bg-gray-100"
               placeholder="******"
             />
           </div>
 
-          <button 
-            type="submit" 
-            disabled={isButtonDisabled}
-            className={`mt-4 py-2 px-4 rounded-md font-bold text-white transition-colors ${
-              isButtonDisabled ? 'bg-gray-400 cursor-not-allowed' : 'bg-[#f43f5e] hover:bg-rose-600'
+          <button
+            type="submit"
+            disabled={botonBloqueado}
+            className={`w-full py-2 font-bold text-white rounded transition-colors ${
+              botonBloqueado ? 'bg-gray-400' : 'bg-[#E94560] hover:bg-[#c73a52]'
             }`}
           >
-            {isSubmitting ? 'Ingresando...' : 'Ingresar'}
+            {enviando ? 'Cargando...' : 'Ingresar'}
           </button>
         </form>
       </div>
