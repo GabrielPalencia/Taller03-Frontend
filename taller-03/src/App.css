@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+#root {
+  margin: 0 auto;
+  min-width: none;
+  width: 1920px;
+  padding:auto;
+  text-align: center;
+}
